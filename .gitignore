@@ -1,0 +1,18 @@
+# Local generated output
+/generated/
+
+# Local environment files
+.env
+.env.*
+
+# Local SSH/access files
+acess.md
+*.local
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Editor files
+.vscode/
+.DS_Store

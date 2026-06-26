@@ -1,0 +1,43 @@
+{
+  "output_root": "generated",
+  "state_file": "sync_state.json",
+  "auto_discover_output_dirs": true,
+  "entries": [
+    {
+      "ad_id": "1046699",
+      "output_dir": "1046699"
+    },
+    {
+      "ad_id": "1046753",
+      "output_dir": "1046753"
+    },
+    {
+      "ad_id": "1052497",
+      "output_dir": "1052497"
+    },
+    {
+      "ad_id": "1076335",
+      "output_dir": "1076335"
+    },
+    {
+      "ad_id": "1091535",
+      "output_dir": "1091535"
+    },
+    {
+      "ad_id": "1140041",
+      "output_dir": "1140041"
+    },
+    {
+      "ad_id": "1140120",
+      "output_dir": "1140120"
+    },
+    {
+      "ad_id": "1140165",
+      "output_dir": "1140165"
+    },
+    {
+      "ad_id": "1178716",
+      "output_dir": "1178716"
+    }
+  ]
+}

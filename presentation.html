@@ -1,0 +1,3028 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Новактив — Апартаменты</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --gold:#bd8b2e;
+  --gold-light:#f5e6bf;
+  --text:#3b3935;
+  --muted:#918980;
+  --line:#eee5d8;
+  --bg:#fffdf8;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+}
+
+.page{
+  max-width:1180px;
+  margin:auto;
+  background:white;
+}
+
+header{
+  height:90px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 40px;
+  border-bottom:1px solid rgba(189,139,46,.15);
+  position:sticky;
+  top:0;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  z-index:100;
+}
+
+.logo{
+  display:inline-flex;
+  align-items:center;
+  flex-shrink:0;
+  line-height:0;
+}
+
+.logo-link{
+  text-decoration:none;
+}
+
+.logo::before{
+  content:"━●━";
+  margin-right:8px;
+}
+
+.logo-link::before{
+  display:none;
+  content:none;
+}
+
+.logo-image{
+  display:block;
+  width:clamp(180px,22vw,280px);
+  height:auto;
+  max-height:56px;
+  object-fit:contain;
+  filter:brightness(0) saturate(100%) invert(58%) sepia(54%) saturate(741%) hue-rotate(7deg) brightness(90%) contrast(88%);
+}
+
+header > .logo:not(.logo-link),
+footer .logo:not(.logo-link){
+  display:none;
+}
+
+.top{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  color:var(--gold);
+  font-weight:600;
+  position:relative;
+}
+
+.top-item,
+.top-action{
+  font:inherit;
+  color:inherit;
+}
+
+.pdf-trigger{
+  display:inline-flex;
+  align-items:center;
+}
+
+.top-action{
+  width:auto;
+  border:none;
+  background:none;
+  padding:0;
+  border-radius:0;
+  font-weight:inherit;
+  cursor:pointer;
+  box-shadow:none;
+}
+
+.top-action:hover{
+  transform:none;
+  box-shadow:none;
+}
+
+.share-shell{
+  position:relative;
+}
+
+.share-trigger{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+
+.share-menu{
+  position:absolute;
+  top:calc(100% + 16px);
+  right:0;
+  width:min(332px,calc(100vw - 32px));
+  padding:18px;
+  border:1px solid rgba(189,139,46,.18);
+  border-radius:20px;
+  background:rgba(255,253,248,.98);
+  box-shadow:0 20px 40px rgba(43,34,21,.14);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(-10px) scale(.98);
+  transition:opacity .22s ease, transform .22s ease;
+  z-index:140;
+  backdrop-filter:blur(12px);
+}
+
+.share-menu.open{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0) scale(1);
+}
+
+.share-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+
+.share-card{
+  width:auto;
+  min-height:88px;
+  aspect-ratio:1;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:12px 10px;
+  color:var(--text);
+  text-decoration:none;
+  box-shadow:0 10px 22px rgba(0,0,0,.05);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+button.share-card{
+  font:inherit;
+  cursor:pointer;
+}
+
+.share-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 26px rgba(189,139,46,.14);
+  border-color:rgba(189,139,46,.35);
+}
+
+.share-card:focus-visible,
+.top-action:focus-visible{
+  outline:2px solid rgba(189,139,46,.45);
+  outline-offset:3px;
+}
+
+.share-icon{
+  min-width:44px;
+  min-height:44px;
+  padding:0 10px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:var(--gold-light);
+  color:var(--gold);
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:.04em;
+}
+
+.share-label{
+  font-size:12px;
+  line-height:1.2;
+  text-align:center;
+}
+
+.share-feedback{
+  margin-top:12px;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.print-document{
+  display:none;
+}
+
+.print-page{
+  width:210mm;
+  height:297mm;
+  padding:10mm;
+  background:white;
+  color:var(--text);
+  overflow:hidden;
+}
+
+.print-frame{
+  height:277mm;
+  border:1px solid rgba(189,139,46,.22);
+  border-radius:7mm;
+  padding:9mm 10mm;
+  overflow:hidden;
+}
+
+.print-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:8mm;
+  margin-bottom:6mm;
+  padding-bottom:4mm;
+  border-bottom:1px solid var(--line);
+}
+
+.print-logo{
+  width:52mm;
+  height:auto;
+  display:block;
+  object-fit:contain;
+  filter:brightness(0) saturate(100%) invert(58%) sepia(54%) saturate(741%) hue-rotate(7deg) brightness(90%) contrast(88%);
+}
+
+.print-page-note{
+  font-size:10.5px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.print-hero{
+  display:grid;
+  grid-template-columns:1.1fr .95fr;
+  gap:7mm;
+  margin-bottom:6mm;
+}
+
+.print-address{
+  margin-bottom:3mm;
+  color:var(--muted);
+  font-size:10.5px;
+  line-height:1.4;
+}
+
+.print-title{
+  margin:0 0 3mm;
+  font-size:24px;
+  line-height:1.08;
+  font-family:Georgia,serif;
+  font-weight:400;
+}
+
+.print-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:3mm;
+  margin-bottom:4mm;
+}
+
+.print-tag{
+  display:inline-flex;
+  align-items:center;
+  min-height:9mm;
+  padding:0 4mm;
+  border-radius:999px;
+  background:var(--gold-light);
+  color:var(--gold);
+  font-size:10.5px;
+  font-weight:700;
+}
+
+.print-price{
+  color:var(--gold);
+  font-size:22px;
+  line-height:1.1;
+  font-family:Georgia,serif;
+}
+
+.print-price-caption{
+  margin-top:1mm;
+  font-size:9px;
+  color:#a59a8f;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.print-price-sub{
+  margin-top:1mm;
+  font-size:12px;
+}
+
+.print-facts{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:3mm;
+  margin-top:4mm;
+}
+
+.print-fact{
+  border:1px solid var(--line);
+  border-radius:4mm;
+  padding:3mm 2.5mm;
+  text-align:center;
+}
+
+.print-fact-label{
+  display:block;
+  font-size:9px;
+  color:var(--muted);
+}
+
+.print-fact-value{
+  display:block;
+  margin-top:1mm;
+  font-size:13px;
+  line-height:1.2;
+  font-family:Georgia,serif;
+}
+
+.print-main-image{
+  width:100%;
+  height:104mm;
+  object-fit:cover;
+  border-radius:5mm;
+  box-shadow:0 10px 26px rgba(0,0,0,.1);
+}
+
+.print-columns{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:7mm;
+  margin-bottom:5mm;
+}
+
+.print-block{
+  border:1px solid var(--line);
+  border-radius:5mm;
+  padding:4mm 4.5mm;
+  background:white;
+}
+
+.print-section-title{
+  margin:0 0 3mm;
+  color:var(--gold);
+  font-size:14px;
+  line-height:1.2;
+  font-family:Georgia,serif;
+  font-weight:400;
+}
+
+.print-benefits{
+  margin:0;
+  padding:0 0 0 4.5mm;
+}
+
+.print-benefits li{
+  margin:0 0 2mm;
+  font-size:10.5px;
+  line-height:1.35;
+}
+
+.print-manager{
+  font-size:14px;
+  color:var(--gold);
+  font-family:Georgia,serif;
+}
+
+.print-manager-role{
+  margin-top:1.5mm;
+  font-size:10px;
+  color:var(--muted);
+}
+
+.print-contact{
+  margin-top:3mm;
+  display:grid;
+  gap:1.5mm;
+  font-size:10.5px;
+  line-height:1.35;
+}
+
+.print-description{
+  display:grid;
+  gap:2.2mm;
+  overflow:hidden;
+}
+
+.print-description p{
+  margin:0;
+  font-size:10.5px;
+  line-height:1.45;
+}
+
+.print-description.print-description--dense{
+  gap:1.6mm;
+}
+
+.print-description.print-description--dense p{
+  font-size:9.9px;
+  line-height:1.34;
+}
+
+.print-description.print-description--ultra{
+  gap:1.1mm;
+}
+
+.print-description.print-description--ultra p{
+  font-size:9.2px;
+  line-height:1.22;
+}
+
+.print-gallery-block{
+  margin-bottom:5mm;
+}
+
+.print-gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:3mm;
+}
+
+.print-gallery-grid img{
+  width:100%;
+  height:43mm;
+  object-fit:cover;
+  border-radius:4mm;
+}
+
+.print-lower{
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  gap:7mm;
+}
+
+.print-specs{
+  display:grid;
+}
+
+.print-spec-row{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:4mm;
+  padding:2mm 0;
+  border-bottom:1px solid var(--line);
+  font-size:10px;
+  line-height:1.35;
+}
+
+.print-spec-row:last-child{
+  border-bottom:none;
+}
+
+.print-spec-row span:last-child{
+  text-align:right;
+}
+
+.print-location{
+  display:grid;
+  gap:1.8mm;
+}
+
+.print-location p{
+  margin:0;
+  font-size:10.5px;
+  line-height:1.4;
+}
+
+.print-icons{
+  margin-top:4mm;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2mm 4mm;
+}
+
+.print-icon{
+  font-size:10px;
+  line-height:1.35;
+}
+
+.print-url{
+  margin-top:4mm;
+  padding-top:3mm;
+  border-top:1px solid var(--line);
+  font-size:9px;
+  color:var(--muted);
+  word-break:break-all;
+}
+
+.print-note{
+  margin-top:3mm;
+  padding:2.5mm 3mm;
+  border-radius:3mm;
+  background:rgba(189,139,46,.08);
+  color:var(--muted);
+  font-size:9.5px;
+  line-height:1.4;
+}
+
+.print-document.print-mode-compact .print-frame{
+  padding:8mm 8.5mm;
+}
+
+.print-document.print-mode-compact .print-title{
+  font-size:21px;
+}
+
+.print-document.print-mode-compact .print-main-image{
+  height:96mm;
+}
+
+.print-document.print-mode-compact .print-gallery-grid img{
+  height:38mm;
+}
+
+.print-document.print-mode-compact .print-benefits li,
+.print-document.print-mode-compact .print-description p,
+.print-document.print-mode-compact .print-spec-row,
+.print-document.print-mode-compact .print-location p,
+.print-document.print-mode-compact .print-icon{
+  font-size:9.8px;
+}
+
+.print-document.print-mode-ultra .print-frame{
+  padding:7mm 7.5mm;
+}
+
+.print-document.print-mode-ultra .print-header{
+  margin-bottom:4mm;
+  padding-bottom:3mm;
+}
+
+.print-document.print-mode-ultra .print-title{
+  font-size:18px;
+}
+
+.print-document.print-mode-ultra .print-main-image{
+  height:86mm;
+}
+
+.print-document.print-mode-ultra .print-gallery-grid img{
+  height:32mm;
+}
+
+.print-gallery-grid.print-gallery-grid--dense{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:2.4mm;
+}
+
+.print-gallery-grid.print-gallery-grid--dense img{
+  height:29mm;
+}
+
+.print-gallery-grid.print-gallery-grid--ultra{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:2mm;
+}
+
+.print-gallery-grid.print-gallery-grid--ultra img{
+  height:23mm;
+}
+
+.print-document.print-mode-compact .print-gallery-grid.print-gallery-grid--dense img{
+  height:27mm;
+}
+
+.print-document.print-mode-compact .print-gallery-grid.print-gallery-grid--ultra img{
+  height:21mm;
+}
+
+.print-document.print-mode-ultra .print-gallery-grid.print-gallery-grid--dense img{
+  height:25mm;
+}
+
+.print-document.print-mode-ultra .print-gallery-grid.print-gallery-grid--ultra img{
+  height:19mm;
+}
+
+.print-document.print-mode-ultra .print-section-title{
+  font-size:12px;
+}
+
+.print-document.print-mode-ultra .print-benefits li,
+.print-document.print-mode-ultra .print-description p,
+.print-document.print-mode-ultra .print-spec-row,
+.print-document.print-mode-ultra .print-location p,
+.print-document.print-mode-ultra .print-icon,
+.print-document.print-mode-ultra .print-contact div{
+  font-size:9px;
+  line-height:1.3;
+}
+
+.print-document.print-mode-ultra .print-columns,
+.print-document.print-mode-ultra .print-lower{
+  gap:5mm;
+}
+
+.hero{
+  display:grid;
+  grid-template-columns:360px 1fr 280px;
+  gap:30px;
+  padding:50px 40px;
+}
+
+.location{
+  color:var(--muted);
+  margin-bottom:20px;
+  font-weight:600;
+}
+
+h1{
+  font-size:40px;
+  line-height:1.2;
+  margin:0 0 24px;
+  font-family:Georgia,serif;
+  font-weight:400;
+}
+
+.tag{
+  display:inline-block;
+  background:var(--gold-light);
+  color:var(--gold);
+  padding:10px 18px;
+  border-radius:30px;
+  font-weight:700;
+  margin-bottom:24px;
+}
+
+.price{
+  font-size:40px;
+  color:var(--gold);
+  font-family:Georgia,serif;
+  margin-bottom:10px;
+}
+
+.small{
+  font-size:12px;
+  color:#b4aca3;
+  text-transform:uppercase;
+}
+
+.sqm{
+  font-size:20px;
+  margin-bottom:30px;
+}
+
+.facts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:34px;
+}
+
+.fact{
+  border:1px solid var(--line);
+  border-radius:14px;
+  text-align:center;
+  padding:18px 10px;
+  transition:.3s;
+}
+
+.fact:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 24px rgba(0,0,0,.08);
+}
+
+.fact span{
+  display:block;
+  color:#aaa;
+  font-size:12px;
+}
+
+.fact b{
+  font-size:24px;
+  font-family:Georgia,serif;
+  font-weight:400;
+}
+
+h3{
+  font-size:22px;
+  color:var(--gold);
+  font-family:Georgia,serif;
+  margin-bottom:18px;
+}
+
+ul{
+  list-style:none;
+  padding:0;
+}
+
+li{
+  margin:10px 0;
+}
+
+li::before{
+  content:"⊙";
+  color:var(--gold);
+  margin-right:10px;
+}
+
+.main-photo{
+  position:relative;
+  height:650px;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,.14);
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none;
+  cursor:grab;
+}
+
+.main-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:opacity .35s ease, transform .4s ease;
+}
+
+.main-photo.dragging{
+  cursor:grabbing;
+}
+
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:white;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  font-size:30px;
+  color:var(--gold);
+  z-index:2;
+  box-shadow:0 5px 18px rgba(0,0,0,.15);
+  transition:.25s;
+}
+
+.arrow:hover{
+  transform:translateY(-50%) scale(1.08);
+}
+
+.left{
+  left:20px;
+}
+
+.right{
+  right:20px;
+}
+
+.dots{
+  position:absolute;
+  bottom:24px;
+  left:0;
+  right:0;
+  text-align:center;
+  z-index:2;
+}
+
+.dots span{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#ddd;
+  display:inline-block;
+  margin:0 6px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.dots span.active{
+  background:var(--gold);
+  transform:scale(1.3);
+}
+
+.card{
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:24px;
+  margin-bottom:20px;
+  box-shadow:0 12px 28px rgba(0,0,0,.05);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.avatar{
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  display:block;
+  margin:0 auto 18px;
+  object-fit:cover;
+}
+
+.agent h2{
+  text-align:center;
+  color:var(--gold);
+  font-size:24px;
+  margin:0;
+  font-family:Georgia,serif;
+}
+
+.agent p{
+  text-align:center;
+  color:#777;
+}
+
+.contact{
+  margin:10px 0;
+}
+
+input,
+textarea{
+  width:100%;
+  border:1px solid #eadfce;
+  border-radius:8px;
+  padding:14px;
+  margin-bottom:14px;
+  font-family:inherit;
+}
+
+textarea{
+  resize:none;
+  height:100px;
+}
+
+button{
+  width:100%;
+  border:none;
+  background:linear-gradient(#d7aa4f,#ba8626);
+  color:white;
+  padding:15px;
+  border-radius:8px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(189,139,46,.25);
+}
+
+.gallery{
+  display:flex;
+  gap:14px;
+  padding:30px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(189,139,46,.45) rgba(0,0,0,.04);
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.gallery.dragging{
+  cursor:grabbing;
+  scroll-snap-type:none;
+}
+
+.gallery::-webkit-scrollbar{
+  height:10px;
+}
+
+.gallery::-webkit-scrollbar-thumb{
+  background:rgba(189,139,46,.45);
+  border-radius:999px;
+}
+
+.gallery::-webkit-scrollbar-track{
+  background:rgba(0,0,0,.04);
+}
+
+.gallery img{
+  flex:0 0 clamp(220px,28vw,320px);
+  width:clamp(220px,28vw,320px);
+  height:190px;
+  object-fit:cover;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.35s;
+  scroll-snap-align:start;
+}
+
+.gallery img:hover{
+  transform:translateY(-4px) scale(1.02);
+  box-shadow:0 10px 22px rgba(0,0,0,.14);
+}
+
+.gallery img.active{
+  outline:4px solid var(--gold);
+}
+
+body.lightbox-open{
+  overflow:hidden;
+}
+
+.lightbox{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:36px 84px;
+  background:rgba(18,16,13,.9);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease;
+  z-index:1200;
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.lightbox.open{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.lightbox img{
+  max-width:min(1200px,100%);
+  max-height:calc(100vh - 120px);
+  width:auto;
+  height:auto;
+  border-radius:18px;
+  box-shadow:0 18px 44px rgba(0,0,0,.35);
+  cursor:grab;
+  transition:transform .28s cubic-bezier(.22,1,.36,1), opacity .28s ease;
+  will-change:transform, opacity;
+}
+
+.lightbox.dragging img{
+  cursor:grabbing;
+}
+
+.lightbox-close,
+.lightbox-nav{
+  position:absolute;
+  border:none;
+  width:56px;
+  height:56px;
+  padding:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.95);
+  color:var(--gold);
+  cursor:pointer;
+  font-size:30px;
+  font-weight:700;
+  line-height:1;
+  box-shadow:0 10px 28px rgba(0,0,0,.2);
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.lightbox-close{
+  top:24px;
+  right:24px;
+}
+
+.lightbox-nav{
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.lightbox-prev{
+  left:24px;
+}
+
+.lightbox-next{
+  right:24px;
+}
+
+.lightbox-close:hover{
+  transform:scale(1.06);
+  box-shadow:0 14px 30px rgba(0,0,0,.24);
+}
+
+.lightbox-nav:hover{
+  transform:translateY(-50%) scale(1.06);
+  box-shadow:0 14px 30px rgba(0,0,0,.24);
+}
+
+.info{
+  display:grid;
+  grid-template-columns:1fr 1.3fr;
+}
+
+.specs,
+.desc{
+  padding:45px 40px;
+}
+
+.specs{
+  border-right:1px solid var(--line);
+}
+
+.row{
+  display:grid;
+  grid-template-columns:1fr auto;
+  border-bottom:1px solid var(--line);
+  padding:8px 0;
+}
+
+.icons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-top:30px;
+}
+
+.icons div::before{
+  content:"▧";
+  color:var(--gold);
+  font-size:24px;
+  margin-right:10px;
+}
+
+.location-block{
+  display:grid;
+  grid-template-columns:300px 1fr;
+  gap:30px;
+  padding:40px;
+}
+
+.map{
+  height:320px;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.map iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:40px;
+  border-top:1px solid var(--line);
+}
+
+.copy{
+  color:#aaa;
+  font-size:12px;
+}
+
+.outline{
+  width:auto;
+  background:white;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:14px 26px;
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .9s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@page{
+  size:A4;
+  margin:0;
+}
+
+@media print{
+
+  html,
+  body{
+    margin:0 !important;
+    padding:0 !important;
+    background:white !important;
+    overflow:visible !important;
+  }
+
+  body > *:not(.print-document){
+    display:none !important;
+  }
+
+  .print-document{
+    display:block !important;
+  }
+
+  .print-page{
+    break-after:page;
+    page-break-after:always;
+  }
+
+  .print-page:last-child{
+    break-after:auto;
+    page-break-after:auto;
+  }
+}
+
+@media(max-width:950px){
+
+  .hero,
+  .info,
+  .location-block{
+    grid-template-columns:1fr;
+  }
+
+  .gallery{
+    padding:24px 20px;
+  }
+
+  .gallery img{
+    flex-basis:min(260px,72vw);
+    width:min(260px,72vw);
+  }
+
+  .lightbox{
+    padding:72px 16px 24px;
+  }
+
+  .lightbox-close,
+  .lightbox-nav{
+    width:46px;
+    height:46px;
+    font-size:24px;
+  }
+
+  .lightbox-close{
+    top:14px;
+    right:14px;
+  }
+
+  .lightbox-prev{
+    left:10px;
+  }
+
+  .lightbox-next{
+    right:10px;
+  }
+
+  .logo-image{
+    width:min(180px,42vw);
+    max-height:44px;
+  }
+
+  .top{
+    gap:16px;
+  }
+
+  .pdf-trigger{
+    display:none;
+  }
+
+  .share-menu{
+    right:-8px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<header class="reveal">
+  <a class="logo logo-link" href="https://novactiv.ru/" target="_blank" rel="noopener noreferrer" aria-label="Novactiv">
+    <img class="logo-image" src="nav-logo.png" alt="Novactiv">
+  </a>
+
+  <div class="top">
+    <button class="top-action pdf-trigger" id="pdfTrigger" type="button">Скачать PDF</button>
+    <div class="share-shell">
+      <button class="top-action share-trigger" id="shareToggle" type="button" aria-expanded="false" aria-controls="shareMenu">
+        Поделиться
+      </button>
+      <div class="share-menu" id="shareMenu" aria-hidden="true">
+        <div class="share-grid">
+          <a class="share-card" id="shareWhatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Отправить в WhatsApp">
+            <span class="share-icon">WA</span>
+            <span class="share-label">WhatsApp</span>
+          </a>
+          <a class="share-card" id="shareTelegram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Отправить в Telegram">
+            <span class="share-icon">TG</span>
+            <span class="share-label">Telegram</span>
+          </a>
+          <a class="share-card" id="shareEmail" href="#" aria-label="Отправить по почте">
+            <span class="share-icon">@</span>
+            <span class="share-label">Почта</span>
+          </a>
+          <a class="share-card" id="shareVk" href="#" target="_blank" rel="noopener noreferrer" aria-label="Отправить во ВКонтакте">
+            <span class="share-icon">VK</span>
+            <span class="share-label">VK</span>
+          </a>
+          <button class="share-card" id="shareCopy" type="button" aria-label="Скопировать ссылку">
+            <span class="share-icon">URL</span>
+            <span class="share-label">Ссылка</span>
+          </button>
+        </div>
+        <div class="share-feedback" id="shareFeedback">Отправить презентацию</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+
+<aside class="reveal">
+
+<div class="location">
+г. Москва, Пресненская наб., 12
+</div>
+
+<h1>
+Апартаменты с видом<br>
+на Москва-Сити
+</h1>
+
+<div class="tag">
+Жилая недвижимость
+</div>
+
+<div class="price">
+45 000 000 ₽
+</div>
+
+<div class="small">
+Цена за м²
+</div>
+
+<div class="sqm">
+562 500 ₽
+</div>
+
+<div class="facts">
+
+<div class="fact">
+<span>Площадь</span>
+<b>80 м²</b>
+</div>
+
+<div class="fact">
+<span>Этаж</span>
+<b>23</b>
+</div>
+
+<div class="fact">
+<span>Этажность</span>
+<b>65</b>
+</div>
+
+</div>
+
+<h3>Преимущества объекта</h3>
+
+<ul>
+<li>Панорамные виды на Москва-Сити</li>
+<li>Дизайнерский ремонт</li>
+<li>Подземный паркинг</li>
+<li>Развитая инфраструктура</li>
+<li>Охрана 24/7</li>
+</ul>
+
+</aside>
+
+<div class="main-photo reveal">
+
+<img id="mainImage"
+src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80">
+
+<div class="arrow left" id="prevBtn">‹</div>
+<div class="arrow right" id="nextBtn">›</div>
+
+<div class="dots" id="dots"></div>
+
+</div>
+
+<aside class="reveal">
+
+<div class="card agent">
+
+<img class="avatar"
+src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80">
+
+<h2>Анна Смирнова</h2>
+
+<p>Эксперт по недвижимости</p>
+
+<div class="contact">
+☎ +7 (999) 123-45-67
+</div>
+
+<div class="contact">
+✉ anna.smirnova@novactiv.ru
+</div>
+
+</div>
+
+<div class="card">
+
+<h3>Связаться с агентом</h3>
+
+<input placeholder="Ваше имя">
+<input placeholder="Ваш телефон">
+
+<textarea placeholder="Сообщение"></textarea>
+
+<button>Отправить</button>
+
+</div>
+
+</aside>
+
+</section>
+
+<section class="gallery reveal" id="gallery">
+
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80">
+
+<img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80">
+
+<img src="https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=1200&q=80">
+
+<img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80">
+
+<img src="https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1200&q=80">
+
+</section>
+
+<section class="info reveal">
+
+<div class="specs">
+
+<h3>Подробные характеристики</h3>
+
+<div class="row"><span>Тип объекта</span><span>Апартаменты</span></div>
+<div class="row"><span>Площадь</span><span>80 м²</span></div>
+<div class="row"><span>Этаж</span><span>23</span></div>
+<div class="row"><span>Комнат</span><span>2</span></div>
+<div class="row"><span>Высота потолков</span><span>3.1 м</span></div>
+<div class="row"><span>Паркинг</span><span>Подземный</span></div>
+
+</div>
+
+<div class="desc">
+
+<h3>Описание объекта</h3>
+
+<p>
+Просторные дизайнерские апартаменты в одном из самых престижных районов Москвы.
+Панорамные окна открывают невероятный вид на Москва-Сити.
+</p>
+
+<p>
+Современный интерьер выполнен с использованием премиальных материалов.
+В квартире установлена встроенная техника и система умного дома.
+</p>
+
+<div class="icons">
+
+<div>Панорамные окна</div>
+<div>Умный дом</div>
+<div>Подземный паркинг</div>
+<div>Охрана 24/7</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="location-block reveal">
+
+<div>
+
+<h3>Расположение</h3>
+
+<p>
+г. Москва, Пресненская наб., 12
+</p>
+
+<p>🚇 Выставочная — 7 мин</p>
+<p>🚇 Международная — 10 мин</p>
+
+</div>
+
+<div class="map">
+
+<iframe
+src="https://yandex.ru/map-widget/v1/?ll=37.539700%2C55.749800&z=16&pt=37.539700,55.749800,pm2rdm"
+allowfullscreen="true">
+</iframe>
+
+</div>
+
+</section>
+
+<footer class="reveal">
+
+<div>
+<a class="logo logo-link" href="https://novactiv.ru/" target="_blank" rel="noopener noreferrer" aria-label="Novactiv">
+  <img class="logo-image" src="nav-logo.png" alt="Novactiv">
+</a>
+
+<div class="copy">
+© 2026 Novactiv. Все права защищены.
+</div>
+</div>
+
+<button class="outline">
+Связаться с нами
+</button>
+
+</footer>
+
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Закрыть">×</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Предыдущее фото">‹</button>
+  <img id="lightboxImage" alt="Фото объекта">
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Следующее фото">›</button>
+</div>
+
+<script>
+
+const mainImage = document.getElementById('mainImage');
+
+const galleryImages = Array.from(
+document.querySelectorAll('#gallery img')
+);
+
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const dotsContainer = document.getElementById('dots');
+const mainPhoto = document.querySelector('.main-photo');
+const gallery = document.getElementById('gallery');
+const pdfTrigger = document.getElementById('pdfTrigger') || document.querySelector('.top .top-item');
+const shareToggle = document.getElementById('shareToggle');
+const shareMenu = document.getElementById('shareMenu');
+const shareWhatsapp = document.getElementById('shareWhatsapp');
+const shareTelegram = document.getElementById('shareTelegram');
+const shareEmail = document.getElementById('shareEmail');
+const shareVk = document.getElementById('shareVk');
+const shareCopy = document.getElementById('shareCopy');
+const shareFeedback = document.getElementById('shareFeedback');
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxClose = document.getElementById('lightboxClose');
+const lightboxPrev = document.getElementById('lightboxPrev');
+const lightboxNext = document.getElementById('lightboxNext');
+
+let currentIndex = 0;
+let lightboxIndex = 0;
+
+const photos = galleryImages.map(img => img.src);
+const swipeState = {
+pointerId:null,
+startX:0,
+startY:0,
+active:false,
+suppressClick:false
+};
+const lightboxSwipeState = {
+pointerId:null,
+startX:0,
+startY:0,
+active:false,
+didSwipe:false
+};
+const galleryDragState = {
+pointerId:null,
+startX:0,
+startScrollLeft:0,
+active:false,
+suppressClick:false
+};
+
+const SWIPE_THRESHOLD = 60;
+const GALLERY_DRAG_THRESHOLD = 8;
+const LIGHTBOX_SWIPE_SHIFT = 54;
+let lightboxAnimating = false;
+let shareFeedbackTimer = null;
+const printDocument = document.createElement('div');
+
+printDocument.className = 'print-document';
+printDocument.id = 'printDocument';
+printDocument.setAttribute('aria-hidden', 'true');
+document.body.appendChild(printDocument);
+
+photos.forEach((_, index) => {
+
+const dot = document.createElement('span');
+
+dot.addEventListener('click', () => {
+showPhoto(index);
+});
+
+dotsContainer.appendChild(dot);
+
+});
+
+const dots = Array.from(
+dotsContainer.querySelectorAll('span')
+);
+
+function escapeHTML(value){
+return String(value ?? '')
+.replace(/&/g, '&amp;')
+.replace(/</g, '&lt;')
+.replace(/>/g, '&gt;')
+.replace(/"/g, '&quot;')
+.replace(/'/g, '&#39;');
+}
+
+function getText(selector, scope = document){
+return scope.querySelector(selector)?.textContent.trim() || '';
+}
+
+function getTextList(selector, scope = document){
+return Array.from(scope.querySelectorAll(selector))
+.map(item => item.textContent.trim())
+.filter(Boolean);
+}
+
+function truncateText(value, limit){
+
+const normalized = String(value ?? '').replace(/\s+/g, ' ').trim();
+
+if(normalized.length <= limit){
+return normalized;
+}
+
+const sliced = normalized.slice(0, limit);
+const safeCut = sliced.lastIndexOf(' ');
+return `${(safeCut > limit * 0.55 ? sliced.slice(0, safeCut) : sliced).trim()}…`;
+
+}
+
+function clampList(items, maxItems, maxChars){
+
+let trimmed = false;
+const result = items.slice(0, maxItems).map(item => {
+const compact = truncateText(item, maxChars);
+
+if(compact !== String(item).replace(/\s+/g, ' ').trim()){
+trimmed = true;
+}
+
+return compact;
+});
+
+if(items.length > maxItems){
+trimmed = true;
+}
+
+return {
+items:result,
+trimmed
+};
+
+}
+
+function clampSpecs(items, maxItems, labelChars, valueChars){
+
+let trimmed = false;
+const result = items.slice(0, maxItems).map(item => {
+const label = truncateText(item.label, labelChars);
+const value = truncateText(item.value, valueChars);
+
+if(label !== item.label || value !== item.value){
+trimmed = true;
+}
+
+return {
+label,
+value
+};
+});
+
+if(items.length > maxItems){
+trimmed = true;
+}
+
+return {
+items:result,
+trimmed
+};
+
+}
+
+function splitLongText(value, limit){
+
+const chunks = [];
+let rest = String(value ?? '').replace(/\s+/g, ' ').trim();
+
+while(rest.length > limit){
+
+const slice = rest.slice(0, limit);
+const punctuationCut = Math.max(
+slice.lastIndexOf('. '),
+slice.lastIndexOf('! '),
+slice.lastIndexOf('? '),
+slice.lastIndexOf('; '),
+slice.lastIndexOf(', '),
+slice.lastIndexOf(': '),
+slice.lastIndexOf(' - '),
+slice.lastIndexOf(' — ')
+);
+const spaceCut = slice.lastIndexOf(' ');
+const cutIndex = punctuationCut > limit * 0.45
+? punctuationCut + 1
+: (spaceCut > limit * 0.55 ? spaceCut : limit);
+
+chunks.push(rest.slice(0, cutIndex).trim());
+rest = rest.slice(cutIndex).trim();
+
+}
+
+if(rest){
+chunks.push(rest);
+}
+
+return chunks.filter(Boolean);
+
+}
+
+function splitTextIntoChunks(value, limit){
+
+const normalized = String(value ?? '').replace(/\s+/g, ' ').trim();
+
+if(!normalized){
+return [];
+}
+
+if(normalized.length <= limit){
+return [normalized];
+}
+
+const sentences = normalized.split(/(?<=[.!?…])\s+/);
+const chunks = [];
+let current = '';
+
+sentences.forEach(sentence => {
+
+const clean = sentence.trim();
+
+if(!clean){
+return;
+}
+
+if(clean.length > limit){
+
+if(current){
+chunks.push(current);
+current = '';
+}
+
+splitLongText(clean, limit).forEach(chunk => {
+chunks.push(chunk);
+});
+return;
+
+}
+
+if(!current){
+current = clean;
+return;
+}
+
+const candidate = `${current} ${clean}`;
+
+if(candidate.length <= limit){
+current = candidate;
+return;
+}
+
+chunks.push(current);
+current = clean;
+
+});
+
+if(current){
+chunks.push(current);
+}
+
+return chunks.filter(Boolean);
+
+}
+
+function cleanDescriptionLine(value){
+return String(value ?? '')
+.replace(/\u00a0/g, ' ')
+.replace(/^[•·▪✔]+\s*/g, '')
+.replace(/^[—–-]\s*/g, '')
+.replace(/\s+/g, ' ')
+.trim();
+}
+
+function compactDescriptionParagraph(value){
+
+const normalized = String(value ?? '')
+.replace(/\u00a0/g, ' ')
+.replace(/\r/g, '')
+.replace(/[ \t]+/g, ' ')
+.replace(/\n{2,}/g, '\n')
+.trim();
+
+if(!normalized){
+return '';
+}
+
+const markerized = normalized
+.replace(/\s*[•·▪✔]\s*/g, '\n')
+.replace(/\n\s*[—–-]\s*/g, '\n');
+
+const rawLines = markerized
+.split(/\n+/)
+.map(cleanDescriptionLine)
+.filter(Boolean);
+
+if(rawLines.length <= 1){
+return cleanDescriptionLine(normalized);
+}
+
+let heading = '';
+let items = rawLines;
+
+if(/:$/.test(rawLines[0]) || (/^[A-ZА-ЯЁ][^.!?]{1,42}$/.test(rawLines[0]) && rawLines.length > 2)){
+heading = rawLines[0].replace(/:$/, '').trim();
+items = rawLines.slice(1);
+}
+
+const compactItems = items
+.map(item => truncateText(item.replace(/[.;:]+$/g, ''), 56))
+.filter(Boolean);
+
+if(!compactItems.length){
+return heading || '';
+}
+
+const joined = compactItems.join(', ');
+return heading ? `${heading}: ${joined}.` : `${joined}.`;
+
+}
+
+function isLowSignalDescription(value){
+const lower = String(value ?? '').toLowerCase();
+return [
+'это уровень комфорта',
+'эта квартира',
+'идеальный вариант',
+'все подробности по телефону',
+'звоните',
+'лучшее предложение',
+'особенно чувствуется'
+].some(marker => lower.includes(marker));
+}
+
+function buildDescriptionUnits(items, limit){
+
+const prepared = items
+.map(compactDescriptionParagraph)
+.map(item => item.replace(/\s+/g, ' ').trim())
+.filter(Boolean);
+
+const filtered = prepared.length > 4
+? prepared.filter((item, index) => index === 0 || !isLowSignalDescription(item))
+: prepared;
+
+return filtered.flatMap(item => splitTextIntoChunks(item, limit));
+
+}
+
+function measurePrintPageOverflow(className, html, pageIndex){
+
+const previousClassName = printDocument.className;
+const previousStyle = printDocument.getAttribute('style');
+const previousAriaHidden = printDocument.getAttribute('aria-hidden');
+const previousHtml = printDocument.innerHTML;
+
+printDocument.className = className;
+printDocument.innerHTML = html;
+printDocument.style.display = 'block';
+printDocument.style.position = 'fixed';
+printDocument.style.left = '-10000px';
+printDocument.style.top = '0';
+printDocument.style.width = '210mm';
+printDocument.style.opacity = '0';
+printDocument.style.pointerEvents = 'none';
+printDocument.style.zIndex = '-1';
+printDocument.setAttribute('aria-hidden', 'true');
+
+const pages = Array.from(printDocument.querySelectorAll('.print-page'));
+const page = pages[pageIndex] || pages[0];
+const frame = page?.querySelector('.print-frame');
+const pageOverflow = page ? page.scrollHeight - page.clientHeight : Number.POSITIVE_INFINITY;
+const frameOverflow = frame ? frame.scrollHeight - frame.clientHeight : Number.POSITIVE_INFINITY;
+const overflow = Math.max(pageOverflow, frameOverflow);
+
+printDocument.className = previousClassName;
+printDocument.innerHTML = previousHtml;
+
+if(previousStyle === null){
+printDocument.removeAttribute('style');
+}else{
+printDocument.setAttribute('style', previousStyle);
+}
+
+if(previousAriaHidden === null){
+printDocument.removeAttribute('aria-hidden');
+}else{
+printDocument.setAttribute('aria-hidden', previousAriaHidden);
+}
+
+return overflow;
+
+}
+
+function measureFirstPageOverflow(className, html){
+return measurePrintPageOverflow(className, html, 0);
+}
+
+function measureSecondPageOverflow(className, html){
+return measurePrintPageOverflow(className, html, 1);
+}
+
+function fitDescriptionItems(units, className, buildHtml, densityClass){
+
+if(!units.length){
+return {
+items:[],
+chars:0
+};
+}
+
+let low = 0;
+let high = units.length;
+let bestCount = 0;
+
+while(low <= high){
+
+const mid = Math.floor((low + high) / 2);
+const overflow = measureFirstPageOverflow(
+className,
+buildHtml(units.slice(0, mid), densityClass)
+);
+
+if(overflow <= 2){
+bestCount = mid;
+low = mid + 1;
+}else{
+high = mid - 1;
+}
+
+}
+
+const bestItems = units.slice(0, bestCount);
+const nextUnit = units[bestCount];
+
+if(nextUnit){
+
+let partialLow = 0;
+let partialHigh = nextUnit.length;
+let bestPartial = '';
+
+while(partialLow <= partialHigh){
+
+const mid = Math.floor((partialLow + partialHigh) / 2);
+const partial = truncateText(nextUnit, mid);
+const candidateItems = partial ? [...bestItems, partial] : bestItems;
+const overflow = measureFirstPageOverflow(
+className,
+buildHtml(candidateItems, densityClass)
+);
+
+if(overflow <= 2){
+bestPartial = partial;
+partialLow = mid + 1;
+}else{
+partialHigh = mid - 1;
+}
+
+}
+
+if(bestPartial){
+bestItems.push(bestPartial);
+}
+
+}
+
+return {
+items:bestItems,
+chars:bestItems.join(' ').length
+};
+
+}
+
+function resolveDescriptionLayout(units, className, buildHtml){
+
+const densityOptions = [
+{ densityClass:'', weight:0 },
+{ densityClass:'print-description--dense', weight:1 },
+{ densityClass:'print-description--ultra', weight:2 }
+];
+
+for(const option of densityOptions){
+const overflow = measureFirstPageOverflow(
+className,
+buildHtml(units, option.densityClass)
+);
+
+if(overflow <= 2){
+return {
+densityClass:option.densityClass,
+items:units
+};
+}
+}
+
+let best = {
+densityClass:densityOptions[densityOptions.length - 1].densityClass,
+items:units.length ? [units[0]] : [],
+chars:units.length ? units[0].length : 0,
+weight:densityOptions[densityOptions.length - 1].weight
+};
+
+densityOptions.forEach(option => {
+const fitted = fitDescriptionItems(units, className, buildHtml, option.densityClass);
+
+if(
+fitted.chars > best.chars ||
+(
+fitted.chars === best.chars &&
+option.weight < best.weight
+)
+){
+best = {
+densityClass:option.densityClass,
+items:fitted.items,
+chars:fitted.chars,
+weight:option.weight
+};
+}
+});
+
+return {
+densityClass:best.densityClass,
+items:best.items
+};
+
+}
+
+function fitGalleryItems(items, className, buildHtml, descriptionItems, descriptionDensityClass, galleryDensityClass){
+
+if(!items.length){
+return {
+items:[],
+count:0
+};
+}
+
+let low = 0;
+let high = items.length;
+let bestCount = 0;
+
+while(low <= high){
+
+const mid = Math.floor((low + high) / 2);
+const overflow = measureSecondPageOverflow(
+className,
+buildHtml(
+descriptionItems,
+descriptionDensityClass,
+items.slice(0, mid),
+galleryDensityClass
+)
+);
+
+if(overflow <= 2){
+bestCount = mid;
+low = mid + 1;
+}else{
+high = mid - 1;
+}
+
+}
+
+return {
+items:items.slice(0, bestCount),
+count:bestCount
+};
+
+}
+
+function resolveGalleryLayout(items, className, buildHtml, descriptionItems, descriptionDensityClass){
+
+const densityOptions = [
+{ densityClass:'', weight:0 },
+{ densityClass:'print-gallery-grid--dense', weight:1 },
+{ densityClass:'print-gallery-grid--ultra', weight:2 }
+];
+
+for(const option of densityOptions){
+const overflow = measureSecondPageOverflow(
+className,
+buildHtml(
+descriptionItems,
+descriptionDensityClass,
+items,
+option.densityClass
+)
+);
+
+if(overflow <= 2){
+return {
+densityClass:option.densityClass,
+items
+};
+}
+}
+
+let best = {
+densityClass:densityOptions[0].densityClass,
+items:[],
+count:0,
+weight:densityOptions[0].weight
+};
+
+densityOptions.forEach(option => {
+const fitted = fitGalleryItems(
+items,
+className,
+buildHtml,
+descriptionItems,
+descriptionDensityClass,
+option.densityClass
+);
+
+if(
+fitted.count > best.count ||
+(
+fitted.count === best.count &&
+option.weight < best.weight
+)
+){
+best = {
+densityClass:option.densityClass,
+items:fitted.items,
+count:fitted.count,
+weight:option.weight
+};
+}
+});
+
+return {
+densityClass:best.densityClass,
+items:best.items
+};
+
+}
+
+function renderPrintDocument(){
+
+const shareUrl = window.location.href;
+const logoSrc = document.querySelector('.logo-image')?.getAttribute('src') || 'nav-logo.png';
+const title = getText('h1').replace(/\s+/g, ' ').trim();
+const address = getText('.location');
+const category = getText('.tag');
+const price = getText('.price');
+const priceLabel = getText('.small');
+const priceSub = getText('.sqm');
+const manager = getText('.card.agent h2');
+const managerRole = getText('.card.agent p');
+const contacts = getTextList('.card.agent .contact');
+const facts = Array.from(document.querySelectorAll('.facts .fact')).map(item => ({
+label:getText('span', item),
+value:getText('b', item)
+})).filter(item => item.label || item.value);
+const benefits = getTextList('.hero > aside:first-child li');
+const descriptions = Array.from(document.querySelectorAll('.desc p'))
+.map(item => (item.innerText || item.textContent || '').trim())
+.filter(Boolean);
+const specs = Array.from(document.querySelectorAll('.specs .row')).map(item => {
+const parts = item.querySelectorAll('span');
+return {
+label:parts[0]?.textContent.trim() || '',
+value:parts[1]?.textContent.trim() || ''
+};
+}).filter(item => item.label || item.value);
+const icons = getTextList('.icons div');
+const locationLines = getTextList('.location-block p');
+const uniquePhotos = Array.from(new Set(photos.filter(Boolean)));
+const mainPhotoSrc = mainImage.currentSrc || mainImage.src || uniquePhotos[0] || '';
+const volumeScore =
+descriptions.join(' ').length +
+specs.length * 34 +
+benefits.length * 28 +
+uniquePhotos.length * 24 +
+locationLines.join(' ').length +
+icons.length * 20;
+
+let printMode = 'default';
+
+if(
+volumeScore > 1250 ||
+descriptions.join(' ').length > 520 ||
+specs.length > 11 ||
+benefits.length > 6 ||
+uniquePhotos.length > 6
+){
+printMode = 'compact';
+}
+
+if(
+volumeScore > 1650 ||
+descriptions.join(' ').length > 760 ||
+specs.length > 14 ||
+benefits.length > 8 ||
+uniquePhotos.length > 8
+){
+printMode = 'ultra';
+}
+
+const printConfig = {
+default:{
+titleChars:80,
+addressChars:150,
+benefitsMax:6,
+benefitChars:92,
+descMax:5,
+descChars:185,
+specsMax:12,
+specLabelChars:34,
+specValueChars:42,
+iconsMax:4,
+iconChars:34,
+locationMax:4,
+locationChars:84
+},
+compact:{
+titleChars:72,
+addressChars:132,
+benefitsMax:5,
+benefitChars:72,
+descMax:4,
+descChars:165,
+specsMax:10,
+specLabelChars:28,
+specValueChars:34,
+iconsMax:4,
+iconChars:28,
+locationMax:3,
+locationChars:66
+},
+ultra:{
+titleChars:62,
+addressChars:112,
+benefitsMax:4,
+benefitChars:58,
+descMax:3,
+descChars:140,
+specsMax:8,
+specLabelChars:24,
+specValueChars:28,
+iconsMax:3,
+iconChars:24,
+locationMax:2,
+locationChars:56
+}
+}[printMode];
+
+const compactBenefits = clampList(benefits, printConfig.benefitsMax, printConfig.benefitChars);
+const descriptionUnits = buildDescriptionUnits(descriptions, printConfig.descChars);
+const compactSpecs = clampSpecs(specs, printConfig.specsMax, printConfig.specLabelChars, printConfig.specValueChars);
+const compactIcons = clampList(icons, printConfig.iconsMax, printConfig.iconChars);
+const compactLocation = clampList(locationLines, printConfig.locationMax, printConfig.locationChars);
+const maxPrintGalleryPhotos = 12;
+const gallerySourcePhotos = uniquePhotos.slice(0, maxPrintGalleryPhotos);
+const printClassName = `print-document print-mode-${printMode}`;
+
+function buildPrintHtml(descriptionItems, descriptionDensityClass, galleryItems = gallerySourcePhotos, galleryDensityClass = ''){
+return `
+<div class="print-page">
+  <div class="print-frame">
+    <div class="print-header">
+      <img class="print-logo" src="${escapeHTML(logoSrc)}" alt="Novactiv">
+      <div class="print-page-note">Страница 1 / 2</div>
+    </div>
+
+    <div class="print-hero">
+      <div>
+        <div class="print-address">${escapeHTML(truncateText(address, printConfig.addressChars))}</div>
+        <h1 class="print-title">${escapeHTML(truncateText(title, printConfig.titleChars))}</h1>
+        <div class="print-meta">
+          ${category ? `<span class="print-tag">${escapeHTML(category)}</span>` : ''}
+        </div>
+        <div class="print-price">${escapeHTML(price)}</div>
+        ${priceLabel ? `<div class="print-price-caption">${escapeHTML(priceLabel)}</div>` : ''}
+        ${priceSub ? `<div class="print-price-sub">${escapeHTML(priceSub)}</div>` : ''}
+        <div class="print-facts">
+          ${facts.map(item => `
+            <div class="print-fact">
+              <span class="print-fact-label">${escapeHTML(item.label)}</span>
+              <span class="print-fact-value">${escapeHTML(item.value)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div>
+        <img class="print-main-image" src="${escapeHTML(mainPhotoSrc)}" alt="">
+      </div>
+    </div>
+
+    <div class="print-columns">
+      <section class="print-block">
+        <h2 class="print-section-title">Преимущества объекта</h2>
+        <ul class="print-benefits">
+          ${compactBenefits.items.map(item => `<li>${escapeHTML(item)}</li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="print-block">
+        <h2 class="print-section-title">Контакты</h2>
+        <div class="print-manager">${escapeHTML(manager)}</div>
+        <div class="print-manager-role">${escapeHTML(managerRole)}</div>
+        <div class="print-contact">
+          ${contacts.map(item => `<div>${escapeHTML(item)}</div>`).join('')}
+        </div>
+      </section>
+    </div>
+
+    <section class="print-block">
+      <h2 class="print-section-title">Описание объекта</h2>
+      <div class="print-description ${descriptionDensityClass}">
+        ${descriptionItems.map(item => `<p>${escapeHTML(item)}</p>`).join('')}
+      </div>
+    </section>
+
+    <div class="print-url">${escapeHTML(shareUrl)}</div>
+  </div>
+</div>
+
+<div class="print-page">
+  <div class="print-frame">
+    <div class="print-header">
+      <img class="print-logo" src="${escapeHTML(logoSrc)}" alt="Novactiv">
+      <div class="print-page-note">Страница 2 / 2</div>
+    </div>
+
+    <section class="print-block print-gallery-block">
+      <h2 class="print-section-title">Фотографии</h2>
+      <div class="print-gallery-grid${galleryDensityClass ? ` ${galleryDensityClass}` : ''}">
+        ${galleryItems.map(url => `<img src="${escapeHTML(url)}" alt="">`).join('')}
+      </div>
+    </section>
+
+    <div class="print-lower">
+      <section class="print-block">
+        <h2 class="print-section-title">Характеристики</h2>
+        <div class="print-specs">
+          ${compactSpecs.items.map(item => `
+            <div class="print-spec-row">
+              <span>${escapeHTML(item.label)}</span>
+              <span>${escapeHTML(item.value)}</span>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="print-block">
+        <h2 class="print-section-title">Расположение</h2>
+        <div class="print-location">
+          ${compactLocation.items.map(item => `<p>${escapeHTML(item)}</p>`).join('')}
+        </div>
+        <div class="print-icons">
+          ${compactIcons.items.map(item => `<div class="print-icon">${escapeHTML(item)}</div>`).join('')}
+        </div>
+      </section>
+    </div>
+
+    <div class="print-url">${escapeHTML(shareUrl)}</div>
+  </div>
+</div>
+`;
+}
+
+const descriptionLayout = resolveDescriptionLayout(
+descriptionUnits,
+printClassName,
+buildPrintHtml
+);
+const compactDescriptions = {
+items:descriptionLayout.items
+};
+const galleryLayout = resolveGalleryLayout(
+gallerySourcePhotos,
+printClassName,
+buildPrintHtml,
+compactDescriptions.items,
+descriptionLayout.densityClass
+);
+
+printDocument.className = printClassName;
+printDocument.innerHTML = buildPrintHtml(
+compactDescriptions.items,
+descriptionLayout.densityClass,
+galleryLayout.items,
+galleryLayout.densityClass
+);
+
+}
+
+function triggerPdfDownload(){
+
+renderPrintDocument();
+closeShareMenu();
+
+const printImages = Array.from(printDocument.querySelectorAll('img'));
+const ready = printImages.length ? Promise.all(printImages.map(image => {
+
+if(image.complete){
+return Promise.resolve();
+}
+
+return new Promise(resolve => {
+image.addEventListener('load', resolve, {once:true});
+image.addEventListener('error', resolve, {once:true});
+});
+
+})) : Promise.resolve();
+
+ready.then(() => {
+requestAnimationFrame(() => {
+setTimeout(() => {
+window.print();
+}, 120);
+});
+});
+
+}
+
+function getShareTitle(){
+
+const heading = document.querySelector('h1');
+return (heading ? heading.innerText : document.title)
+.replace(/\s+/g, ' ')
+.trim();
+
+}
+
+function getShareUrl(){
+return window.location.href;
+}
+
+function setShareFeedback(message){
+
+shareFeedback.textContent = message;
+
+if(shareFeedbackTimer){
+clearTimeout(shareFeedbackTimer);
+}
+
+shareFeedbackTimer = setTimeout(() => {
+shareFeedback.textContent = 'Отправить презентацию';
+shareFeedbackTimer = null;
+}, 1800);
+
+}
+
+function updateShareTargets(){
+
+const shareTitle = getShareTitle();
+const shareUrl = getShareUrl();
+const shareText = `${shareTitle} — презентация Novactiv`;
+
+shareWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
+shareTelegram.href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+shareEmail.href = `mailto:?subject=${encodeURIComponent(shareText)}&body=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
+shareVk.href = `https://vk.com/share.php?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareText)}`;
+
+}
+
+function openShareMenu(){
+
+updateShareTargets();
+shareMenu.classList.add('open');
+shareMenu.setAttribute('aria-hidden', 'false');
+shareToggle.setAttribute('aria-expanded', 'true');
+shareFeedback.textContent = 'Отправить презентацию';
+
+}
+
+function closeShareMenu(){
+
+shareMenu.classList.remove('open');
+shareMenu.setAttribute('aria-hidden', 'true');
+shareToggle.setAttribute('aria-expanded', 'false');
+
+if(shareFeedbackTimer){
+clearTimeout(shareFeedbackTimer);
+shareFeedbackTimer = null;
+}
+
+shareFeedback.textContent = 'Отправить презентацию';
+
+}
+
+async function copyShareUrl(){
+
+const shareUrl = getShareUrl();
+
+try{
+
+if(navigator.clipboard && window.isSecureContext){
+await navigator.clipboard.writeText(shareUrl);
+}else{
+const helper = document.createElement('textarea');
+helper.value = shareUrl;
+helper.setAttribute('readonly', '');
+helper.style.position = 'fixed';
+helper.style.opacity = '0';
+helper.style.pointerEvents = 'none';
+document.body.appendChild(helper);
+helper.select();
+document.execCommand('copy');
+helper.remove();
+}
+
+setShareFeedback('Ссылка скопирована');
+
+}catch(error){
+
+setShareFeedback('Скопируйте ссылку вручную');
+window.prompt('Ссылка на презентацию', shareUrl);
+
+}
+
+}
+
+function showPhoto(index){
+
+if(index < 0){
+index = photos.length - 1;
+}
+
+if(index >= photos.length){
+index = 0;
+}
+
+currentIndex = index;
+
+mainImage.style.opacity = '0';
+mainImage.style.transform = 'scale(1.04)';
+
+setTimeout(() => {
+
+mainImage.src = photos[currentIndex];
+
+mainImage.style.opacity = '1';
+mainImage.style.transform = 'scale(1)';
+
+}, 180);
+
+galleryImages.forEach((img, i) => {
+img.classList.toggle('active', i === currentIndex);
+});
+
+dots.forEach((dot, i) => {
+dot.classList.toggle('active', i === currentIndex);
+});
+
+}
+
+prevBtn.addEventListener('click', () => {
+showPhoto(currentIndex - 1);
+});
+
+nextBtn.addEventListener('click', () => {
+showPhoto(currentIndex + 1);
+});
+
+function resetSwipeState(){
+
+swipeState.pointerId = null;
+swipeState.startX = 0;
+swipeState.startY = 0;
+swipeState.active = false;
+mainPhoto.classList.remove('dragging');
+
+}
+
+function showLightboxPhoto(index){
+
+if(index < 0){
+index = photos.length - 1;
+}
+
+if(index >= photos.length){
+index = 0;
+}
+
+lightboxIndex = index;
+lightboxImage.src = photos[lightboxIndex];
+
+}
+
+function animateLightboxPhoto(index, direction){
+
+if(lightboxAnimating){
+return;
+}
+
+if(index < 0){
+index = photos.length - 1;
+}
+
+if(index >= photos.length){
+index = 0;
+}
+
+const sign = direction < 0 ? 1 : -1;
+
+lightboxAnimating = true;
+lightboxImage.style.opacity = '0';
+lightboxImage.style.transform = `translateX(${LIGHTBOX_SWIPE_SHIFT * sign}px) scale(.985)`;
+
+setTimeout(() => {
+
+lightboxIndex = index;
+lightboxImage.src = photos[lightboxIndex];
+lightboxImage.style.transition = 'none';
+lightboxImage.style.opacity = '0';
+lightboxImage.style.transform = `translateX(${LIGHTBOX_SWIPE_SHIFT * -sign}px) scale(.985)`;
+
+requestAnimationFrame(() => {
+requestAnimationFrame(() => {
+
+lightboxImage.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .28s ease';
+lightboxImage.style.opacity = '1';
+lightboxImage.style.transform = 'translateX(0) scale(1)';
+
+});
+});
+
+setTimeout(() => {
+lightboxAnimating = false;
+}, 300);
+
+}, 150);
+
+}
+
+function openLightbox(index){
+
+showLightboxPhoto(index);
+lightbox.classList.add('open');
+lightbox.setAttribute('aria-hidden', 'false');
+document.body.classList.add('lightbox-open');
+
+}
+
+function closeLightbox(){
+
+lightbox.classList.remove('open');
+lightbox.setAttribute('aria-hidden', 'true');
+document.body.classList.remove('lightbox-open');
+resetLightboxSwipeState();
+lightboxAnimating = false;
+lightboxImage.style.transition = 'transform .28s cubic-bezier(.22,1,.36,1), opacity .28s ease';
+lightboxImage.style.opacity = '1';
+lightboxImage.style.transform = 'translateX(0) scale(1)';
+
+}
+
+mainPhoto.addEventListener('dragstart', event => {
+event.preventDefault();
+});
+
+mainPhoto.addEventListener('pointerdown', event => {
+
+if(event.pointerType === 'mouse' && event.button !== 0){
+return;
+}
+
+if(event.target.closest('.arrow')){
+return;
+}
+
+swipeState.pointerId = event.pointerId;
+swipeState.startX = event.clientX;
+swipeState.startY = event.clientY;
+swipeState.active = true;
+swipeState.suppressClick = false;
+mainPhoto.classList.add('dragging');
+mainPhoto.setPointerCapture(event.pointerId);
+
+});
+
+function handleSwipeEnd(event){
+
+if(!swipeState.active || event.pointerId !== swipeState.pointerId){
+return;
+}
+
+const deltaX = event.clientX - swipeState.startX;
+const deltaY = event.clientY - swipeState.startY;
+const absX = Math.abs(deltaX);
+const absY = Math.abs(deltaY);
+const didSwipe = absX >= SWIPE_THRESHOLD && absX > absY;
+
+if(didSwipe){
+showPhoto(currentIndex + (deltaX < 0 ? 1 : -1));
+}
+
+swipeState.suppressClick = didSwipe;
+
+if(mainPhoto.hasPointerCapture(event.pointerId)){
+mainPhoto.releasePointerCapture(event.pointerId);
+}
+
+resetSwipeState();
+
+}
+
+mainPhoto.addEventListener('pointerup', handleSwipeEnd);
+mainPhoto.addEventListener('pointercancel', event => {
+
+if(mainPhoto.hasPointerCapture(event.pointerId)){
+mainPhoto.releasePointerCapture(event.pointerId);
+}
+
+resetSwipeState();
+
+});
+
+mainPhoto.addEventListener('click', event => {
+
+if(event.target.closest('.arrow')){
+return;
+}
+
+if(swipeState.suppressClick){
+swipeState.suppressClick = false;
+return;
+}
+
+openLightbox(currentIndex);
+
+});
+
+function resetLightboxSwipeState(){
+
+lightboxSwipeState.pointerId = null;
+lightboxSwipeState.startX = 0;
+lightboxSwipeState.startY = 0;
+lightboxSwipeState.active = false;
+lightbox.classList.remove('dragging');
+
+}
+
+function resetGalleryDragState(){
+
+galleryDragState.pointerId = null;
+galleryDragState.startX = 0;
+galleryDragState.startScrollLeft = 0;
+galleryDragState.active = false;
+gallery.classList.remove('dragging');
+
+}
+
+gallery.addEventListener('dragstart', event => {
+event.preventDefault();
+});
+
+gallery.addEventListener('wheel', event => {
+
+if(Math.abs(event.deltaY) <= Math.abs(event.deltaX)){
+return;
+}
+
+if(gallery.scrollWidth <= gallery.clientWidth){
+return;
+}
+
+gallery.scrollLeft += event.deltaY;
+event.preventDefault();
+
+},{
+passive:false
+});
+
+gallery.addEventListener('mousedown', event => {
+
+if(event.button !== 0){
+return;
+}
+
+galleryDragState.startX = event.clientX;
+galleryDragState.startScrollLeft = gallery.scrollLeft;
+galleryDragState.active = true;
+galleryDragState.suppressClick = false;
+gallery.classList.add('dragging');
+
+});
+
+window.addEventListener('mousemove', event => {
+
+if(!galleryDragState.active){
+return;
+}
+
+const deltaX = event.clientX - galleryDragState.startX;
+
+if(Math.abs(deltaX) > GALLERY_DRAG_THRESHOLD){
+galleryDragState.suppressClick = true;
+}
+
+gallery.scrollLeft = galleryDragState.startScrollLeft - deltaX;
+
+});
+
+function finishGalleryDrag(){
+
+if(!galleryDragState.active){
+return;
+}
+
+const shouldSuppressClick = galleryDragState.suppressClick;
+resetGalleryDragState();
+
+if(shouldSuppressClick){
+setTimeout(() => {
+galleryDragState.suppressClick = false;
+}, 0);
+}
+
+}
+
+window.addEventListener('mouseup', finishGalleryDrag);
+
+gallery.addEventListener('click', event => {
+
+if(!galleryDragState.suppressClick){
+return;
+}
+
+event.preventDefault();
+event.stopPropagation();
+galleryDragState.suppressClick = false;
+
+}, true);
+
+lightbox.addEventListener('dragstart', event => {
+event.preventDefault();
+});
+
+lightbox.addEventListener('pointerdown', event => {
+
+if(event.pointerType === 'mouse' && event.button !== 0){
+return;
+}
+
+if(event.target.closest('.lightbox-close, .lightbox-nav')){
+return;
+}
+
+lightboxSwipeState.pointerId = event.pointerId;
+lightboxSwipeState.startX = event.clientX;
+lightboxSwipeState.startY = event.clientY;
+lightboxSwipeState.active = true;
+lightboxSwipeState.didSwipe = false;
+lightbox.classList.add('dragging');
+lightbox.setPointerCapture(event.pointerId);
+
+});
+
+function handleLightboxSwipeEnd(event){
+
+if(!lightboxSwipeState.active || event.pointerId !== lightboxSwipeState.pointerId){
+return;
+}
+
+const deltaX = event.clientX - lightboxSwipeState.startX;
+const deltaY = event.clientY - lightboxSwipeState.startY;
+const absX = Math.abs(deltaX);
+const absY = Math.abs(deltaY);
+
+if(absX >= SWIPE_THRESHOLD && absX > absY){
+animateLightboxPhoto(
+lightboxIndex + (deltaX < 0 ? 1 : -1),
+deltaX < 0 ? 1 : -1
+);
+lightboxSwipeState.didSwipe = true;
+}
+
+if(lightbox.hasPointerCapture(event.pointerId)){
+lightbox.releasePointerCapture(event.pointerId);
+}
+
+resetLightboxSwipeState();
+
+}
+
+lightbox.addEventListener('pointerup', handleLightboxSwipeEnd);
+lightbox.addEventListener('pointercancel', event => {
+
+if(lightbox.hasPointerCapture(event.pointerId)){
+lightbox.releasePointerCapture(event.pointerId);
+}
+
+resetLightboxSwipeState();
+
+});
+
+galleryImages.forEach((img, index) => {
+
+img.addEventListener('click', () => {
+
+openLightbox(index);
+
+});
+
+});
+
+if(pdfTrigger){
+pdfTrigger.addEventListener('click', triggerPdfDownload);
+}
+
+window.addEventListener('beforeprint', renderPrintDocument);
+
+shareToggle.addEventListener('click', event => {
+
+event.stopPropagation();
+
+if(shareMenu.classList.contains('open')){
+closeShareMenu();
+return;
+}
+
+openShareMenu();
+
+});
+
+shareMenu.addEventListener('click', event => {
+event.stopPropagation();
+});
+
+[shareWhatsapp, shareTelegram, shareEmail, shareVk].forEach(link => {
+
+link.addEventListener('click', () => {
+closeShareMenu();
+});
+
+});
+
+shareCopy.addEventListener('click', async () => {
+await copyShareUrl();
+});
+
+document.addEventListener('click', event => {
+
+if(event.target.closest('.share-shell')){
+return;
+}
+
+closeShareMenu();
+
+});
+
+document.addEventListener('keydown', event => {
+
+if(event.key === 'Escape' && shareMenu.classList.contains('open')){
+closeShareMenu();
+
+if(!lightbox.classList.contains('open')){
+return;
+}
+}
+
+if(lightbox.classList.contains('open')){
+
+if(event.key === 'Escape'){
+closeLightbox();
+}
+
+if(event.key === 'ArrowLeft'){
+animateLightboxPhoto(lightboxIndex - 1, -1);
+}
+
+if(event.key === 'ArrowRight'){
+animateLightboxPhoto(lightboxIndex + 1, 1);
+}
+
+return;
+}
+
+if(event.key === 'ArrowLeft'){
+showPhoto(currentIndex - 1);
+}
+
+if(event.key === 'ArrowRight'){
+showPhoto(currentIndex + 1);
+}
+
+});
+
+const revealElements = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+
+entry.target.classList.add('visible');
+
+observer.unobserve(entry.target);
+
+}
+
+});
+
+},{
+threshold:0.12
+});
+
+revealElements.forEach((el,index)=>{
+
+el.style.transitionDelay = `${Math.min(index * 80, 400)}ms`;
+
+observer.observe(el);
+
+});
+
+lightboxClose.addEventListener('click', closeLightbox);
+lightboxPrev.addEventListener('click', () => {
+animateLightboxPhoto(lightboxIndex - 1, -1);
+});
+lightboxNext.addEventListener('click', () => {
+animateLightboxPhoto(lightboxIndex + 1, 1);
+});
+
+lightbox.addEventListener('click', event => {
+
+if(lightboxSwipeState.didSwipe){
+lightboxSwipeState.didSwipe = false;
+return;
+}
+
+if(event.target === lightbox){
+closeLightbox();
+}
+
+});
+
+showPhoto(0);
+
+</script>
+
+</body>
+</html>
+
+
