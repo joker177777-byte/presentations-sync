@@ -2,10 +2,17 @@
 
 This project generates presentation HTML from a feed and can publish the output to a remote location.
 
+## What it does
+
+- Reads presentation data from a feed source.
+- Builds HTML presentation files.
+- Optionally uploads generated output to a remote server.
+
 ## Setup
 
-1. Create a virtual environment and install dependencies if needed.
-2. Set the required environment variables before running the scripts:
+1. Create and activate a Python virtual environment if needed.
+2. Install any required dependencies.
+3. Set the required environment variables before running the scripts:
 
 ```bash
 export QUICK_DEAL_FEED_URL="https://example.com/feed.xml"
@@ -16,6 +23,8 @@ export PRESENTATIONS_SSH_PASSWORD="your-password"
 ```
 
 ## Usage
+
+Generate a presentation:
 
 ```bash
 python build_xml_presentation.py --id 12345
